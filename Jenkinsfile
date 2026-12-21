@@ -12,7 +12,7 @@ pipeline {
         stage('Build Service A') {
             steps {
                 dir('service-a') {
-                    bat 'mvn clean package -DskipTests'
+                    bat 'mvnw.cmd clean package -DskipTests'
                 }
             }
         }
@@ -20,7 +20,7 @@ pipeline {
         stage('Build Service B') {
             steps {
                  dir('service-b/service-b') {
-                    bat 'mvn clean package -DskipTests'
+                    bat 'mvnw.cmd clean package -DskipTests'
                 }
             }
         }
