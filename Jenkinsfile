@@ -19,7 +19,7 @@ pipeline {
 
         stage('Build Service B') {
             steps {
-                 {dir('service-b/service-b') {
+                 dir('service-b/service-b') {
                     bat 'mvn clean package -DskipTests'
                 }
             }
