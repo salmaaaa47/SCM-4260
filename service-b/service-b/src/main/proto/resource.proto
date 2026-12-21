@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.salma.grpc";
+option java_outer_classname = "ResourceProto";
+
+service ResourceService {
+
+  rpc CheckAvailability(AvailabilityRequest)
+      returns (AvailabilityResponse);
+
+  rpc ReserveCapacity(ReservationRequest)
+      returns (ReservationResponse);
+
+  rpc ReleaseCapacity(ReservationRequest)
+      returns (ReservationResponse);
+
+  rpc AdjustCapacity(AdjustmentRequest)
+      returns (ReservationResponse);
+}
+
+
+message AvailabilityRequest {
+  string resourceId = 1;
+}
+
+
+message AvailabilityResponse {
+  string resourceId = 1;
+  int32 availableCapacity = 2;
+}
+
+
+message ReservationRequest {
+  string resourceId = 1;
+  int32 seats = 2;
+}
+
+
+message AdjustmentRequest {
+  string resourceId = 1;
+  int32 amount = 2;
+}
+
+
+message ReservationResponse {
+  bool success = 1;
+  string message = 2;
+  int32 availableCapacity = 3;
+}
